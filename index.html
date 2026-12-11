@@ -417,13 +417,13 @@
           <div id="timerDisplay" class="timer-row" role="timer" aria-live="off">
             <span id="hoursText" class="clock-num">11</span>
             <span id="colonBlink" class="clock-colon" aria-hidden="true">:</span>
-            <span id="minutesText" class="clock-num">45</span>
+            <span id="minutesText" class="clock-num">40</span>
             <span id="secondsText" class="clock-sec">00</span>
           </div>
 
           <div class="date-block">
-            <p id="weekdayText" class="weekday-text">Thứ Bảy</p>
-            <p id="dateText" class="date-text">28/11/2026</p>
+            <p id="weekdayText" class="weekday-text">Chủ Nhật</p>
+            <p id="dateText" class="date-text">13/12/2026</p>
           </div>
 
           <div class="card-divider"></div>
@@ -479,7 +479,7 @@
     const minuteHandEl = document.getElementById('minuteHand');
     const secondHandEl = document.getElementById('secondHand');
 
-    const TARGET_START = new Date('2026-11-28T11:45:00+07:00');
+    const TARGET_START = new Date('2026-12-13T11:40:00+07:00');
     const PAGE_OPEN_MS = Date.now();
 
     const vnFormatter = new Intl.DateTimeFormat('en-GB', {
