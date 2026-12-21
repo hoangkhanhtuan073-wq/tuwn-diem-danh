@@ -1,475 +1,491 @@
+
 <!DOCTYPE html>
 <html lang="vi">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Điểm danh</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <style>
-    :root {
-      --bg-page: #f8fafc;
-      --bg-card: #ffffff;
-      --fg-main: #141a24;
-      --fg-muted: #4f5a6a;
-      --fg-subtle: #6b7686;
-      --border-light: #e2e8f0;
-      --accent-blue: #006efb;
-      --success-dot: #10b981;
-      --brand-gradient: linear-gradient(90deg, #003cff 0%, #006efb 52%, #00b4ff 100%);
-    }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Đồng hồ Việt Nam</title>
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-    body {
-      font-family: 'Be Vietnam Pro', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
-      background-color: var(--bg-page);
-      color: var(--fg-main);
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      -webkit-font-smoothing: antialiased;
-    }
+<style>
 
-    /* Thanh gradient xanh cao 6px sát mép trên */
-    .top-bar {
-      width: 100%;
-      height: 6px;
-      background: var(--brand-gradient);
-      flex-shrink: 0;
-    }
+:root {
+    --bg-page: #f8fafc;
+    --bg-card: #ffffff;
+    --fg-main: #141a24;
+    --fg-muted: #4f5a6a;
+    --fg-subtle: #6b7686;
+    --border-light: #e2e8f0;
+    --accent-blue: #006efb;
+    --success-dot: #10b981;
+    --brand-gradient: linear-gradient(
+        90deg,
+        #003cff 0%,
+        #006efb 52%,
+        #00b4ff 100%
+    );
+}
 
-    /* Header chỉ giữ nút Giờ chuẩn bên phải như bản mới */
-    .header {
-      width: 100%;
-      padding: 20px 36px;
-      display: flex;
-      align-items: center;
-      justify-content: flex-end;
-      gap: 12px;
-    }
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
 
-    .status-badge {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      height: 32px;
-      min-width: 106.13px;
-      padding: 0 14px;
-      border-radius: 9999px;
-      background-color: var(--bg-card);
-      border: 1px solid var(--border-light);
-      font-size: 13px;
-      font-weight: 500;
-      line-height: 1;
-      color: var(--fg-muted);
-      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
-      white-space: nowrap;
-    }
+body {
+    font-family: "Be Vietnam Pro", Arial, sans-serif;
+    background: var(--bg-page);
+    color: var(--fg-main);
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+}
 
-    .status-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 9999px;
-      background-color: var(--success-dot);
-      flex-shrink: 0;
-    }
+main {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
 
-    /* Khu vực nội dung chính */
-    .main-section {
-      flex: 1;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 12px 24px 48px;
-    }
+.top-bar {
+    width: 100%;
+    height: 6px;
+    background: var(--brand-gradient);
+    flex-shrink: 0;
+}
 
-    .card-wrapper {
-      width: 100%;
-      max-width: 860px;
-    }
+.header {
+    width: 100%;
+    padding: 20px 36px;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+}
 
-    .card {
-      width: 100%;
-      background-color: var(--bg-card);
-      border: 1px solid var(--border-light);
-      border-radius: 8px;
-      padding: 56px 48px 44px;
-      text-align: center;
-      box-shadow: 0 4px 20px rgba(15, 23, 42, 0.03);
-    }
+.status-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    height: 32px;
+    padding: 0 14px;
+    border-radius: 999px;
+    background: white;
+    border: 1px solid var(--border-light);
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--fg-muted);
+}
 
-    /* Đồng hồ số */
-    .timer-row {
-      display: flex;
-      align-items: baseline;
-      justify-content: center;
-      font-weight: 700;
-      font-variant-numeric: tabular-nums;
-      line-height: 1;
-    }
+.status-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--success-dot);
+}
 
+.main-section {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+}
+
+.card-wrapper {
+    width: 100%;
+    max-width: 900px;
+}
+
+.card {
+    width: 100%;
+    background: var(--bg-card);
+    border: 1px solid var(--border-light);
+    border-radius: 12px;
+    padding: 48px 48px 40px;
+    text-align: center;
+}
+
+.timer-row {
+    display: flex;
+    align-items: baseline;
+    justify-content: center;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    line-height: 1;
+}
+
+.clock-num {
+    font-size: 144px;
+    line-height: 1;
+    letter-spacing: -0.03em;
+    background: var(--brand-gradient);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.clock-colon {
+    font-size: 124px;
+    line-height: 1;
+    color: #cbd5e1;
+    margin: 0 14px;
+    transform: translateY(-10px);
+    transition: opacity 0.25s ease;
+}
+
+.clock-colon.is-hidden {
+    opacity: 0.15;
+}
+
+.clock-sec {
+    font-size: 56px;
+    font-weight: 600;
+    line-height: 1;
+    color: var(--fg-subtle);
+    margin-left: 16px;
+}
+
+.date-block {
+    margin-top: 34px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+}
+
+.weekday-text {
+    font-size: 48px;
+    font-weight: 700;
+    line-height: 1.25;
+}
+
+.date-text {
+    font-size: 40px;
+    font-weight: 600;
+    line-height: 1.25;
+    color: var(--fg-muted);
+    font-variant-numeric: tabular-nums;
+}
+
+.card-divider {
+    width: 100%;
+    height: 1px;
+    background: var(--border-light);
+    margin-top: 34px;
+}
+
+.clock-footer {
+    margin-top: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 24px;
+}
+
+.analog-dial {
+    width: 132px;
+    height: 132px;
+    position: relative;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: white;
+    border: 1px solid var(--border-light);
+}
+
+.tick-slot {
+    position: absolute;
+    inset: 0;
+}
+
+.tick-major,
+.tick-minor {
+    position: absolute;
+    top: 6px;
+    left: 50%;
+    transform: translateX(-50%);
+    border-radius: 999px;
+}
+
+.tick-major {
+    width: 2px;
+    height: 10px;
+    background: var(--fg-main);
+}
+
+.tick-minor {
+    width: 1px;
+    height: 6px;
+    background: #cbd5e1;
+}
+
+.hand-layer {
+    position: absolute;
+    inset: 0;
+}
+
+.hour-hand {
+    position: absolute;
+    bottom: 50%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 3.5px;
+    height: 28%;
+    background: var(--fg-main);
+    border-radius: 999px;
+}
+
+.minute-hand {
+    position: absolute;
+    bottom: 50%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 1.5px;
+    height: 38%;
+    background: var(--fg-muted);
+    border-radius: 999px;
+}
+
+.second-hand {
+    position: absolute;
+    bottom: 42%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 0.8px;
+    height: 48%;
+    background: var(--accent-blue);
+}
+
+.center-pin {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--accent-blue);
+    box-shadow: 0 0 0 2px white;
+}
+
+.tz-text {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--fg-subtle);
+    line-height: 1.5;
+}
+
+@media (max-width: 1000px) {
     .clock-num {
-      font-size: 144px;
-      line-height: 1;
-      letter-spacing: -0.03em;
-      background: var(--brand-gradient);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
+        font-size: clamp(54px, 14vw, 144px);
     }
 
     .clock-colon {
-      font-size: 124px;
-      line-height: 1;
-      color: #cbd5e1;
-      margin: 0 14px;
-      transform: translateY(-10px);
-      transition: opacity 0.25s ease;
-    }
-
-    .clock-colon.is-hidden {
-      opacity: 0.15;
+        font-size: clamp(46px, 12vw, 124px);
     }
 
     .clock-sec {
-      font-size: 56px;
-      font-weight: 600;
-      line-height: 1;
-      color: var(--fg-subtle);
-      margin-left: 16px;
+        font-size: clamp(24px, 5.5vw, 56px);
+    }
+}
+
+@media (max-width: 640px) {
+    .header {
+        padding: 16px;
     }
 
-    /* Thứ & Ngày */
-    .date-block {
-      margin-top: 34px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 6px;
+    .main-section {
+        padding: 16px;
+    }
+
+    .card {
+        padding: 28px 18px 24px;
+    }
+
+    .clock-colon {
+        margin: 0 6px;
+        transform: translateY(-5px);
+    }
+
+    .clock-sec {
+        margin-left: 8px;
     }
 
     .weekday-text {
-      font-size: 48px;
-      font-weight: 700;
-      line-height: 1.25;
-      color: var(--fg-main);
-      text-transform: capitalize;
+        font-size: 34px;
     }
 
     .date-text {
-      font-size: 40px;
-      font-weight: 600;
-      line-height: 1.25;
-      color: var(--fg-muted);
-      font-variant-numeric: tabular-nums;
-    }
-
-    /* Đường phân cách */
-    .card-divider {
-      margin-top: 40px;
-      height: 1px;
-      width: 100%;
-      background-color: var(--border-light);
-    }
-
-    /* Đồng hồ kim 12 vạch */
-    .clock-footer {
-      margin-top: 32px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 24px;
+        font-size: 26px;
     }
 
     .analog-dial {
-      position: relative;
-      width: 131.86px;
-      height: 131.86px;
-      flex-shrink: 0;
-      border-radius: 9999px;
-      background-color: var(--bg-card);
-      border: 1px solid var(--border-light);
-      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
-    }
-
-    .tick-slot {
-      position: absolute;
-      inset: 0;
-    }
-
-    .tick-major {
-      position: absolute;
-      top: 6px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 2px;
-      height: 10px;
-      border-radius: 9999px;
-      background-color: var(--fg-main);
-    }
-
-    .tick-minor {
-      position: absolute;
-      top: 6px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 1px;
-      height: 6px;
-      border-radius: 9999px;
-      background-color: #cbd5e1;
-    }
-
-    .hand-layer {
-      position: absolute;
-      inset: 0;
-    }
-
-    .hour-hand {
-      position: absolute;
-      bottom: 50%;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 3.5px;
-      height: 28%;
-      border-radius: 9999px;
-      background-color: var(--fg-main);
-    }
-
-    .minute-hand {
-      position: absolute;
-      bottom: 50%;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 1.5px;
-      height: 38%;
-      border-radius: 9999px;
-      background-color: var(--fg-muted);
-    }
-
-    .second-hand {
-      position: absolute;
-      bottom: 42%;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 0.65px;
-      height: 48%;
-      background-color: var(--accent-blue);
-    }
-
-    .center-pin {
-      position: absolute;
-      top: 50%;
-      left: 50%;
-      transform: translate(-50%, -50%);
-      width: 8px;
-      height: 8px;
-      border-radius: 9999px;
-      background-color: var(--accent-blue);
-      box-shadow: 0 0 0 2px var(--bg-card);
-    }
-
-    .tz-text {
-      font-size: 13px;
-      font-weight: 500;
-      line-height: 19.5px;
-      color: var(--fg-subtle);
-    }
-
-    @media (max-width: 640px) {
-      .header {
-        padding: 16px;
-      }
-      .card {
-        padding: 28px 18px 24px;
-      }
-      .clock-num {
-        font-size: 88px;
-      }
-      .clock-colon {
-        font-size: 74px;
-        margin: 0 8px;
-        transform: translateY(-5px);
-      }
-      .clock-sec {
-        font-size: 32px;
-        margin-left: 10px;
-      }
-      .weekday-text {
-        font-size: 34px;
-      }
-      .date-text {
-        font-size: 26px;
-      }
-      .analog-dial {
         width: 112px;
         height: 112px;
-      }
     }
-  </style>
+
+    .clock-footer {
+        gap: 16px;
+    }
+}
+
+</style>
 </head>
+
 <body>
-  <main>
-    <div class="top-bar" aria-hidden="true"></div>
+
+<main>
+
+    <div class="top-bar"></div>
 
     <header class="header">
-      <div class="status-badge">
-        <span class="status-dot" aria-hidden="true"></span>
-        <span>Giờ chuẩn</span>
-      </div>
+        <div class="status-badge">
+            <span class="status-dot"></span>
+            <span>Giờ Việt Nam</span>
+        </div>
     </header>
 
     <section class="main-section">
-      <div class="card-wrapper">
-        <div class="card">
-          <div id="timerDisplay" class="timer-row" role="timer" aria-live="off">
-            <span id="hoursText" class="clock-num">09</span>
-            <span id="colonBlink" class="clock-colon" aria-hidden="true">:</span>
-            <span id="minutesText" class="clock-num">14</span>
-            <span id="secondsText" class="clock-sec">00</span>
-          </div>
 
-          <div class="date-block">
-            <p id="weekdayText" class="weekday-text">Thứ Hai</p>
-            <p id="dateText" class="date-text">21/12/2026</p>
-          </div>
+        <div class="card-wrapper">
 
-          <div class="card-divider"></div>
+            <div class="card">
 
-          <div class="clock-footer">
-            <div class="analog-dial" aria-hidden="true">
-              <span class="tick-slot" style="transform: rotate(0deg);"><span class="tick-major"></span></span>
-              <span class="tick-slot" style="transform: rotate(30deg);"><span class="tick-minor"></span></span>
-              <span class="tick-slot" style="transform: rotate(60deg);"><span class="tick-minor"></span></span>
-              <span class="tick-slot" style="transform: rotate(90deg);"><span class="tick-major"></span></span>
-              <span class="tick-slot" style="transform: rotate(120deg);"><span class="tick-minor"></span></span>
-              <span class="tick-slot" style="transform: rotate(150deg);"><span class="tick-minor"></span></span>
-              <span class="tick-slot" style="transform: rotate(180deg);"><span class="tick-major"></span></span>
-              <span class="tick-slot" style="transform: rotate(210deg);"><span class="tick-minor"></span></span>
-              <span class="tick-slot" style="transform: rotate(240deg);"><span class="tick-minor"></span></span>
-              <span class="tick-slot" style="transform: rotate(270deg);"><span class="tick-major"></span></span>
-              <span class="tick-slot" style="transform: rotate(300deg);"><span class="tick-minor"></span></span>
-              <span class="tick-slot" style="transform: rotate(330deg);"><span class="tick-minor"></span></span>
+                <div class="timer-row" id="timerDisplay">
 
-              <span id="hourHand" class="hand-layer"><span class="hour-hand"></span></span>
-              <span id="minuteHand" class="hand-layer"><span class="minute-hand"></span></span>
-              <span id="secondHand" class="hand-layer"><span class="second-hand"></span></span>
+                    <span class="clock-num" id="hoursText">00</span>
 
-              <span class="center-pin"></span>
+                    <span class="clock-colon" id="colonBlink">:</span>
+
+                    <span class="clock-num" id="minutesText">00</span>
+
+                    <span class="clock-sec" id="secondsText">00</span>
+
+                </div>
+
+                <div class="date-block">
+
+                    <p class="weekday-text" id="weekdayText"></p>
+
+                    <p class="date-text" id="dateText"></p>
+
+                </div>
+
+                <div class="card-divider"></div>
+
+                <div class="clock-footer">
+
+                    <div class="analog-dial" id="analogDial">
+
+                        <span class="hand-layer" id="hourHand">
+                            <span class="hour-hand"></span>
+                        </span>
+
+                        <span class="hand-layer" id="minuteHand">
+                            <span class="minute-hand"></span>
+                        </span>
+
+                        <span class="hand-layer" id="secondHand">
+                            <span class="second-hand"></span>
+                        </span>
+
+                        <span class="center-pin"></span>
+
+                    </div>
+
+                    <span class="tz-text">
+                        GMT+7 · Giờ Việt Nam
+                    </span>
+
+                </div>
+
             </div>
-            <span class="tz-text">GMT+7 · Giờ Việt Nam</span>
-          </div>
+
         </div>
-      </div>
+
     </section>
-  </main>
 
-  <script>
-    const WEEKDAYS_VI = [
-      'Chủ Nhật',
-      'Thứ Hai',
-      'Thứ Ba',
-      'Thứ Tư',
-      'Thứ Năm',
-      'Thứ Sáu',
-      'Thứ Bảy'
-    ];
+</main>
 
-    const hoursEl = document.getElementById('hoursText');
-    const minutesEl = document.getElementById('minutesText');
-    const secondsEl = document.getElementById('secondsText');
-    const colonEl = document.getElementById('colonBlink');
-    const weekdayEl = document.getElementById('weekdayText');
-    const dateEl = document.getElementById('dateText');
-    const timerEl = document.getElementById('timerDisplay');
+<script>
 
-    const hourHandEl = document.getElementById('hourHand');
-    const minuteHandEl = document.getElementById('minuteHand');
-    const secondHandEl = document.getElementById('secondHand');
+const weekdays = [
+    "Chủ Nhật",
+    "Thứ Hai",
+    "Thứ Ba",
+    "Thứ Tư",
+    "Thứ Năm",
+    "Thứ Sáu",
+    "Thứ Bảy"
+];
 
-    // Đặt null để chạy đúng giờ thật GMT+7; hoặc nhập mốc cố định dạng 'YYYY-MM-DDTHH:MM:SS+07:00'
-    const TARGET_START = '2026-12-21T11:40:00+07:00';
-    const PAGE_OPEN_MS = Date.now();
+const dial = document.getElementById("analogDial");
 
-    const vnFormatter = new Intl.DateTimeFormat('en-GB', {
-      timeZone: 'Asia/Ho_Chi_Minh',
-      year: 'numeric',
-      month: '2-digit',
-      day: '2-digit',
-      hour: '2-digit',
-      minute: '2-digit',
-      second: '2-digit',
-      weekday: 'short',
-      hour12: false
-    });
+for (let i = 0; i < 12; i++) {
 
-    const dayMap = { Sun: 0, Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6 };
+    const slot = document.createElement("span");
+    slot.className = "tick-slot";
+    slot.style.transform = `rotate(${i * 30}deg)`;
 
-    function pad2(n) {
-      return String(n).padStart(2, '0');
-    }
+    const tick = document.createElement("span");
 
-    function getVNTime() {
-      const nowMs = Date.now();
-      const currentMs = TARGET_START
-        ? new Date(TARGET_START).getTime() + (nowMs - PAGE_OPEN_MS)
-        : nowMs;
-      const parts = vnFormatter.formatToParts(new Date(currentMs));
-      const map = Object.fromEntries(parts.map(p => [p.type, p.value]));
-      const ms = ((currentMs % 1000) + 1000) % 1000;
-      return {
-        hours: Number(map.hour),
-        minutes: Number(map.minute),
-        seconds: Number(map.second),
-        ms,
-        day: dayMap[map.weekday],
-        dateStr: `${map.day}/${map.month}/${map.year}`
-      };
-    }
+    tick.className =
+        i % 3 === 0 ? "tick-major" : "tick-minor";
 
-    function renderClock() {
-      const vn = getVNTime();
-      const h = vn.hours;
-      const m = vn.minutes;
-      const s = vn.seconds;
-      const ms = vn.ms;
+    slot.appendChild(tick);
+    dial.prepend(slot);
+}
 
-      const hh = pad2(h);
-      const mm = pad2(m);
-      const ss = pad2(s);
+const pad = number => String(number).padStart(2, "0");
 
-      hoursEl.textContent = hh;
-      minutesEl.textContent = mm;
-      secondsEl.textContent = ss;
-      timerEl.setAttribute('aria-label', `${hh}:${mm}:${ss}`);
+function renderClock() {
 
-      if (ms >= 500) {
-        colonEl.classList.add('is-hidden');
-      } else {
-        colonEl.classList.remove('is-hidden');
-      }
+    const now = new Date(Date.now() + 7 * 3600000);
 
-      weekdayEl.textContent = WEEKDAYS_VI[vn.day];
-      dateEl.textContent = vn.dateStr;
+    const h = now.getUTCHours();
+    const m = now.getUTCMinutes();
+    const s = now.getUTCSeconds();
+    const ms = now.getUTCMilliseconds();
 
-      const secDeg = (s + ms / 1000) * 6;
-      const minDeg = (m + s / 60) * 6;
-      const hrDeg = ((h % 12) + m / 60 + s / 3600) * 30;
+    document.getElementById("hoursText").textContent = pad(h);
 
-      hourHandEl.style.transform = `rotate(${hrDeg}deg)`;
-      minuteHandEl.style.transform = `rotate(${minDeg}deg)`;
-      secondHandEl.style.transform = `rotate(${secDeg}deg)`;
+    document.getElementById("minutesText").textContent = pad(m);
 
-      requestAnimationFrame(renderClock);
-    }
+    document.getElementById("secondsText").textContent = pad(s);
+
+    document.getElementById("weekdayText").textContent =
+        weekdays[now.getUTCDay()];
+
+    document.getElementById("dateText").textContent =
+        `${pad(now.getUTCDate())}/${pad(now.getUTCMonth() + 1)}/${now.getUTCFullYear()}`;
+
+    document.getElementById("colonBlink")
+        .classList.toggle("is-hidden", ms >= 500);
+
+    const secondDegrees = (s + ms / 1000) * 6;
+
+    const minuteDegrees = (m + s / 60) * 6;
+
+    const hourDegrees =
+        ((h % 12) + m / 60 + s / 3600) * 30;
+
+    document.getElementById("hourHand").style.transform =
+        `rotate(${hourDegrees}deg)`;
+
+    document.getElementById("minuteHand").style.transform =
+        `rotate(${minuteDegrees}deg)`;
+
+    document.getElementById("secondHand").style.transform =
+        `rotate(${secondDegrees}deg)`;
 
     requestAnimationFrame(renderClock);
-  </script>
+}
+
+renderClock();
+
+</script>
+
 </body>
 </html>
