@@ -442,7 +442,10 @@ const pad = number => String(number).padStart(2, "0");
 
 function renderClock() {
 
-    const now = new Date(Date.now() + 7 * 3600000);
+ const now = new Date(
+    Date.UTC(2026, 11, 21, 11, 40, 0)
+    + performance.now()
+);
 
     const h = now.getUTCHours();
     const m = now.getUTCMinutes();
